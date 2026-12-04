@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sistema de Cadastro de Produtos</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.hero{
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a 0%,
+        #1d4ed8 100%
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:30px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:22px;
+    margin-bottom:40px;
+    color:#e2e8f0;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+}
+
+.card{
+    background:white;
+    color:#1e293b;
+    text-decoration:none;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.2);
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.icone{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#64748b;
+    font-size:15px;
+}
+
+</style>
+
+</head>
+<body>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>📦 Sistema de Cadastro de Produtos</h1>
+
+<p>
+Controle seu estoque de forma simples,
+rápida e segura.
+</p>
+
+<div class="cards">
+
+<a href="cadastro.php" class="card">
+
+<div class="icone">➕</div>
+
+<h3>Cadastrar Produto</h3>
+
+<p>
+Adicionar novos produtos ao sistema.
+</p>
+
+</a>
+
+<a href="index.php#produtos" class="card">
+
+<div class="icone">📋</div>
+
+<h3>Listar Produtos</h3>
+
+<p>
+Visualizar todos os produtos cadastrados.
+</p>
+
+</a>
+
+<a href="index.php#consulta" class="card">
+
+<div class="icone">🔍</div>
+
+<h3>Buscar Produto</h3>
+
+<p>
+Pesquisar rapidamente por nome.
+</p>
+
+</a>
+
+<a href="relatorios.php" class="card">
+
+<div class="icone">📊</div>
+
+<h3>Relatórios</h3>
+
+<p>
+Consultar dados e estatísticas.
+</p>
+
+</a>
+
+<a href="estoque.php" class="card">
+
+<div class="icone">📦</div>
+
+<h3>Controle de Estoque</h3>
+
+<p>
+Acompanhar entradas e saídas.
+</p>
+
+</a>
+
+<a href="configuracoes.php" class="card">
+
+<div class="icone">⚙️</div>
+
+<h3>Configurações</h3>
+
+<p>
+Gerenciar o sistema.
+</p>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</body>
+</html>
