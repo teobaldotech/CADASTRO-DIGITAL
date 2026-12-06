@@ -1,193 +1,1415 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Sistema de Cadastro de Produtos</title>
-
-<style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial, Helvetica, sans-serif;
-}
-
-body{
-    background:#f4f6f9;
-}
-
-.hero{
-    min-height:100vh;
-
-    background:
-    linear-gradient(
-        135deg,
-        #0f172a 0%,
-        #1d4ed8 100%
-    );
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    color:white;
-    padding:30px;
-}
-
-.hero-content{
-    max-width:900px;
-}
-
-.hero h1{
-    font-size:60px;
-    margin-bottom:20px;
-}
-
-.hero p{
-    font-size:22px;
-    margin-bottom:40px;
-    color:#e2e8f0;
-}
-
-.cards{
-    display:grid;
-    grid-template-columns:
-    repeat(auto-fit,minmax(220px,1fr));
-
-    gap:20px;
-}
-
-.card{
-    background:white;
-    color:#1e293b;
-    text-decoration:none;
-
-    padding:25px;
-
-    border-radius:15px;
-
-    transition:0.3s;
-
-    box-shadow:
-    0 10px 30px rgba(0,0,0,.2);
-}
-
-.card:hover{
-    transform:translateY(-8px);
-}
-
-.icone{
-    font-size:50px;
-    margin-bottom:15px;
-}
-
-.card h3{
-    margin-bottom:10px;
-}
-
-.card p{
-    color:#64748b;
-    font-size:15px;
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Cadastro de Produtos</title>
+  <!-- Tailwind CSS via CDN para estilização responsiva e moderna -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter do Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-[#0f172a] via-[#172554] to-[#1d4ed8] text-white font-sans antialiased selection:bg-blue-400 selection:text-slate-900">
 
-<section class="hero">
+  <!-- Barra Superior Discreta (Status e Data/Hora) -->
+  <header class="w-full border-b border-white/10 bg-slate-950/30 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-200">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+        </span>
+        <span class="font-medium tracking-wide text-emerald-300">Sistema Online</span>
+        <span class="hidden sm:inline text-white/25">|</span>
+        <span class="hidden sm:inline text-slate-300">v2.4 • Painel de Acesso Rápido</span>
+      </div>
 
-<div class="hero-content">
+      <div class="flex items-center gap-3 text-slate-300 font-medium">
+        <span id="live-clock" aria-live="polite">Carregando data e hora...</span>
+      </div>
+    </div>
+  </header>
 
-<h1>📦 Sistema de Cadastro de Produtos</h1>
+  <!-- Seção Principal (Hero / Capa) -->
+  <main class="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+    <div class="w-full max-w-5xl text-center">
 
-<p>
-Controle seu estoque de forma simples,
-rápida e segura.
-</p>
+      <!-- Badge Superior -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-blue-200 text-xs sm:text-sm font-medium mb-5 shadow-sm">
+        <span>Gestão Inteligente de Inventário</span>
+      </div>
 
-<div class="cards">
+      <!-- Título Principal Responsivo -->
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight drop-shadow-sm">
+        📦 Sistema de Cadastro de Produtos
+      </h1>
 
-<a href="cadastro.php" class="card">
+      <!-- Subtítulo -->
+      <p class="text-base sm:text-xl md:text-2xl text-slate-200/90 max-w-2xl mx-auto mb-10 sm:mb-12 font-normal leading-relaxed">
+        Controle seu estoque de forma simples, rápida e segura.
+      </p>
 
-<div class="icone">➕</div>
+      <!-- Grid de Botões / Cards Clicáveis -->
+      <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-left">
 
-<h3>Cadastrar Produto</h3>
+        <!-- Card 1: Cadastrar Produto -->
+        <button
+          type="button"
+          data-route="cadastro.php"
+          data-module="cadastro"
+          data-key="1"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-blue-50 group-hover:bg-blue-600 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                ➕
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-blue-50 group-hover:text-blue-700 transition-colors">
+                Tecla 1
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-1.5">
+              Cadastrar Produto
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Adicionar novos produtos ao sistema com código, preço e categoria.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-blue-600 transition-colors">
+            <span class="font-mono">cadastro.php</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Acessar →</span>
+          </div>
+        </button>
 
-<p>
-Adicionar novos produtos ao sistema.
-</p>
+        <!-- Card 2: Listar Produtos -->
+        <button
+          type="button"
+          data-route="index.php#produtos"
+          data-module="listar"
+          data-key="2"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-50 group-hover:bg-indigo-600 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                📋
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-indigo-50 group-hover:text-indigo-700 transition-colors">
+                Tecla 2
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition-colors mb-1.5">
+              Listar Produtos
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Visualizar todos os produtos cadastrados e seus valores atualizados.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-indigo-600 transition-colors">
+            <span class="font-mono">index.php#produtos</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Listar / Excluir →</span>
+          </div>
+        </button>
 
-</a>
+        <!-- Card 3: Buscar Produto -->
+        <button
+          type="button"
+          data-route="index.php#consulta"
+          data-module="buscar"
+          data-key="3"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-sky-50 group-hover:bg-sky-600 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                🔍
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-sky-50 group-hover:text-sky-700 transition-colors">
+                Tecla 3
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-sky-700 transition-colors mb-1.5">
+              Buscar Produto
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Pesquisar rapidamente por nome, SKU ou categoria em tempo real.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-sky-600 transition-colors">
+            <span class="font-mono">index.php#consulta</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Acessar →</span>
+          </div>
+        </button>
 
-<a href="index.php#produtos" class="card">
+        <!-- Card 4: Relatórios -->
+        <button
+          type="button"
+          data-route="relatorios.php"
+          data-module="relatorios"
+          data-key="4"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-50 group-hover:bg-emerald-600 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                📊
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors">
+                Tecla 4
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-1.5">
+              Relatórios
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Consultar dados, balanço patrimonial e estatísticas do inventário.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-emerald-600 transition-colors">
+            <span class="font-mono">relatorios.php</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Acessar →</span>
+          </div>
+        </button>
 
-<div class="icone">📋</div>
+        <!-- Card 5: Controle de Estoque -->
+        <button
+          type="button"
+          data-route="estoque.php"
+          data-module="estoque"
+          data-key="5"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-amber-500 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                📦
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-amber-50 group-hover:text-amber-700 transition-colors">
+                Tecla 5
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-amber-700 transition-colors mb-1.5">
+              Controle de Estoque
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Acompanhar entradas, saídas e alertas de reposição mínima.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-amber-600 transition-colors">
+            <span class="font-mono">estoque.php</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Acessar →</span>
+          </div>
+        </button>
 
-<h3>Listar Produtos</h3>
+        <!-- Card 6: Registrar Venda -->
+        <button
+          type="button"
+          data-route="vendas.php"
+          data-module="vendas"
+          data-key="6"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-teal-50 group-hover:bg-teal-600 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                💰
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-teal-50 group-hover:text-teal-700 transition-colors">
+                Tecla 6
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-teal-700 transition-colors mb-1.5">
+              Registrar Venda
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Efetuar vendas com baixa automática no estoque e histórico de caixa.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-teal-600 transition-colors">
+            <span class="font-mono">vendas.php</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Vender →</span>
+          </div>
+        </button>
 
-<p>
-Visualizar todos os produtos cadastrados.
-</p>
+        <!-- Card 7: Configurações -->
+        <button
+          type="button"
+          data-route="configuracoes.php"
+          data-module="configuracoes"
+          data-key="7"
+          class="nav-card group relative bg-white text-slate-800 p-6 rounded-2xl shadow-xl shadow-slate-950/30 border border-white/80 hover:-translate-y-2 hover:shadow-2xl hover:shadow-blue-950/50 active:scale-[0.98] transition-all duration-300 cursor-pointer flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-400/60"
+        >
+          <div>
+            <div class="flex items-start justify-between mb-4">
+              <div class="w-14 h-14 rounded-2xl bg-slate-100 group-hover:bg-slate-800 group-hover:scale-110 transition-all duration-300 flex items-center justify-center text-3xl shadow-inner">
+                ⚙️
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 group-hover:bg-slate-200 group-hover:text-slate-800 transition-colors">
+                Tecla 7
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-slate-700 transition-colors mb-1.5">
+              Configurações
+            </h2>
+            <p class="text-sm text-slate-500 leading-relaxed">
+              Gerenciar parâmetros do sistema, usuários e backup de dados.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-medium text-slate-400 group-hover:text-slate-700 transition-colors">
+            <span class="font-mono">configuracoes.php</span>
+            <span class="transform group-hover:translate-x-1 transition-transform">Acessar →</span>
+          </div>
+        </button>
 
-</a>
+      </div>
 
-<a href="index.php#consulta" class="card">
+      <!-- Dica de Atalhos -->
+      <p class="mt-8 text-xs sm:text-sm text-blue-200/80">
+        Dica: Clique em qualquer card ou pressione as teclas <kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-white">1</kbd> a <kbd class="px-1.5 py-0.5 rounded bg-white/15 font-mono text-white">7</kbd> para testar o módulo correspondente.
+      </p>
+    </div>
+  </main>
 
-<div class="icone">🔍</div>
+  <!-- Modal Interativo de Visualização Rápida do Módulo -->
+  <div
+    id="module-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm transition-opacity duration-200"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div
+      id="modal-dialog"
+      class="bg-white text-slate-800 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform scale-95 opacity-0 transition-all duration-200"
+    >
+      <!-- Cabeçalho do Modal -->
+      <div class="bg-gradient-to-r from-[#0f172a] to-[#1d4ed8] px-6 py-4 text-white flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span id="modal-icon" class="text-2xl">📦</span>
+          <div>
+            <h3 id="modal-title" class="text-lg sm:text-xl font-bold leading-snug">Módulo</h3>
+            <div class="flex items-center gap-2 mt-0.5">
+              <span class="text-xs text-blue-200">Rota PHP acionada:</span>
+              <code id="modal-route" class="text-xs font-mono bg-white/15 px-2 py-0.5 rounded text-white">arquivo.php</code>
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+          aria-label="Fechar janela"
+        >
+          ✕
+        </button>
+      </div>
 
-<h3>Buscar Produto</h3>
+      <!-- Conteúdo Dinâmico do Modal -->
+      <div id="modal-body" class="p-6 max-h-[75vh] overflow-y-auto">
+        <!-- Preenchido via JavaScript -->
+      </div>
 
-<p>
-Pesquisar rapidamente por nome.
-</p>
+      <!-- Rodapé do Modal -->
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+        <span>Modo de Pré-visualização Interativa da Capa</span>
+        <button
+          type="button"
+          id="close-modal-footer-btn"
+          class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition-colors"
+        >
+          Voltar à Capa (ESC)
+        </button>
+      </div>
+    </div>
+  </div>
 
-</a>
+  <!-- Toast de Notificação (Feedback Visual) -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-[70] hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-xl border border-white/10"
+  >
+    <span id="toast-icon">✅</span>
+    <span id="toast-text">Ação concluída!</span>
+  </div>
 
-<a href="relatorios.php" class="card">
+  <!-- Modal de Confirmação Segura de Exclusão -->
+  <div
+    id="confirm-delete-modal"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-200"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirm-delete-title"
+  >
+    <div
+      id="confirm-delete-dialog"
+      class="bg-white text-slate-800 w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden transform scale-95 opacity-0 transition-all duration-200"
+    >
+      <div class="p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-2xl shrink-0">
+            🗑️
+          </div>
+          <div>
+            <h3 id="confirm-delete-title" class="text-lg font-bold text-slate-900">
+              Confirmar Exclusão
+            </h3>
+            <p id="confirm-delete-message" class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+              Tem certeza que deseja excluir este produto? Esta ação não poderá ser desfeita.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <button
+          type="button"
+          id="cancel-delete-btn"
+          class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          id="confirm-delete-btn"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-semibold text-sm shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🗑️</span>
+          <span>Sim, Excluir</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
-<div class="icone">📊</div>
+  <script>
+    // ==========================================
+    // 1. DADOS PERSISTENTES (LOCALSTORAGE)
+    // ==========================================
+    const STORAGE_KEY_PRODUTOS = 'scp_produtos_v1';
+    const STORAGE_KEY_VENDAS = 'scp_vendas_v1';
+    const STORAGE_KEY_CONFIG = 'scp_config_v1';
 
-<h3>Relatórios</h3>
+    function gerarCodigoBarrasEAN13(semente = null) {
+      const base = semente
+        ? String(semente).padStart(9, '0').slice(-9)
+        : String(Math.floor(100000000 + Math.random() * 900000000));
+      const semDigito = '789' + base; // Prefixo 789 (Brasil)
+      let soma = 0;
+      for (let i = 0; i < 12; i++) {
+        const num = parseInt(semDigito[i], 10);
+        soma += i % 2 === 0 ? num : num * 3;
+      }
+      const dv = (10 - (soma % 10)) % 10;
+      return semDigito + dv;
+    }
 
-<p>
-Consultar dados e estatísticas.
-</p>
+    function renderizarSvgBarras(codigo, altura = 24) {
+      const limpo = String(codigo || '').trim();
+      if (!limpo) return '';
+      let x = 2;
+      let rects = '';
+      for (let i = 0; i < limpo.length; i++) {
+        const val = limpo.charCodeAt(i);
+        const w1 = (val % 2) + 1;
+        const gap = ((val >> 1) % 2) + 1;
+        rects += `<rect x="${x}" y="0" width="${w1}" height="${altura}" fill="#0f172a" />`;
+        x += w1 + gap;
+      }
+      return `<svg viewBox="0 0 ${x + 2} ${altura}" class="h-6 w-auto max-w-[110px]" aria-label="Código de barras ${limpo}">${rects}</svg>`;
+    }
 
-</a>
+    window.copiarCodigoBarras = function(codigo) {
+      const temp = document.createElement('input');
+      temp.value = codigo;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      mostrarToast(`Código ${codigo} copiado!`, '📋');
+    };
 
-<a href="estoque.php" class="card">
+    const produtosIniciais = [
+      { id: 101, codigoBarras: '7891000101018', nome: 'Notebook Dell Inspiron 15', categoria: 'Informática', preco: 3890.00, estoque: 14, minimo: 5 },
+      { id: 102, codigoBarras: '7891000101025', nome: 'Mouse Sem Fio Logitech MX', categoria: 'Periféricos', preco: 459.90, estoque: 4, minimo: 8 },
+      { id: 103, codigoBarras: '7891000101032', nome: 'Monitor LG UltraWide 29"', categoria: 'Monitores', preco: 1349.00, estoque: 9, minimo: 4 },
+      { id: 104, codigoBarras: '7891000101049', nome: 'Teclado Mecânico Keychron K2', categoria: 'Periféricos', preco: 680.00, estoque: 22, minimo: 6 },
+      { id: 105, codigoBarras: '7891000101056', nome: 'Cadeira Ergonômica Flex', categoria: 'Mobiliário', preco: 1190.00, estoque: 3, minimo: 5 },
+    ];
 
-<div class="icone">📦</div>
+    function carregarProdutos() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY_PRODUTOS);
+        if (salvo) {
+          const parsed = JSON.parse(salvo);
+          if (Array.isArray(parsed)) {
+            return parsed.map((p) => ({
+              ...p,
+              codigoBarras: p.codigoBarras || gerarCodigoBarrasEAN13(p.id),
+            }));
+          }
+        }
+      } catch (err) {
+        console.error('Erro ao ler produtos do localStorage:', err);
+      }
+      return [...produtosIniciais];
+    }
 
-<h3>Controle de Estoque</h3>
+    function salvarProdutos() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRODUTOS, JSON.stringify(produtos));
+      } catch (err) {
+        console.error('Erro ao salvar produtos no localStorage:', err);
+      }
+    }
 
-<p>
-Acompanhar entradas e saídas.
-</p>
+    function carregarVendas() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY_VENDAS);
+        if (salvo) {
+          const parsed = JSON.parse(salvo);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (err) {
+        console.error('Erro ao ler vendas do localStorage:', err);
+      }
+      return [];
+    }
 
-</a>
+    function salvarVendas() {
+      try {
+        localStorage.setItem(STORAGE_KEY_VENDAS, JSON.stringify(vendas));
+      } catch (err) {
+        console.error('Erro ao salvar vendas no localStorage:', err);
+      }
+    }
 
-<a href="configuracoes.php" class="card">
+    function carregarConfig() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY_CONFIG);
+        if (salvo) return JSON.parse(salvo);
+      } catch (err) {
+        console.error('Erro ao ler configurações:', err);
+      }
+      return {
+        empresa: 'Minha Loja Comercial Ltda',
+        alertaEstoqueMinimo: true,
+        moeda: 'BRL (R$)',
+      };
+    }
 
-<div class="icone">⚙️</div>
+    function salvarConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(configSistema));
+      } catch (err) {
+        console.error('Erro ao salvar configurações:', err);
+      }
+    }
 
-<h3>Configurações</h3>
+    let produtos = carregarProdutos();
+    let vendas = carregarVendas();
+    let configSistema = carregarConfig();
+    let moduloAtual = null;
+    let termoBuscaAtual = '';
+    let idsSelecionados = new Set();
 
-<p>
-Gerenciar o sistema.
-</p>
+    // ==========================================
+    // 2. RELÓGIO E DATA EM TEMPO REAL (PT-BR)
+    // ==========================================
+    function atualizarRelogio() {
+      const clockEl = document.getElementById('live-clock');
+      if (!clockEl) return;
+      const agora = new Date();
+      const dataFormatada = agora.toLocaleDateString('pt-BR', {
+        weekday: 'short',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      });
+      const horaFormatada = agora.toLocaleTimeString('pt-BR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      });
+      clockEl.textContent = `${dataFormatada} • ${horaFormatada}`;
+    }
+    atualizarRelogio();
+    setInterval(atualizarRelogio, 1000);
 
-</a>
+    // ==========================================
+    // 3. UTILITÁRIOS DE FORMATAÇÃO E FEEDBACK
+    // ==========================================
+    function formatarMoeda(valor) {
+      return Number(valor).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL',
+      });
+    }
 
-</div>
+    let toastTimeout;
+    function mostrarToast(mensagem, icone = '✅') {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      const toastIcon = document.getElementById('toast-icon');
 
-</div>
+      toastText.textContent = mensagem;
+      toastIcon.textContent = icone;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
 
-</section>
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
 
+    // ==========================================
+    // 4. CONTROLE DO MODAL E RENDERIZAÇÃO DOS MÓDULOS
+    // ==========================================
+    const modal = document.getElementById('module-modal');
+    const modalDialog = document.getElementById('modal-dialog');
+    const modalTitle = document.getElementById('modal-title');
+    const modalIcon = document.getElementById('modal-icon');
+    const modalRoute = document.getElementById('modal-route');
+    const modalBody = document.getElementById('modal-body');
+
+    function abrirModulo(modulo, rota) {
+      moduloAtual = modulo;
+      modalRoute.textContent = rota;
+
+      if (modulo === 'cadastro') {
+        modalIcon.textContent = '➕';
+        modalTitle.textContent = 'Cadastrar Novo Produto';
+        renderizarCadastro();
+      } else if (modulo === 'listar') {
+        modalIcon.textContent = '📋';
+        modalTitle.textContent = 'Lista de Produtos Cadastrados';
+        renderizarLista();
+      } else if (modulo === 'buscar') {
+        modalIcon.textContent = '🔍';
+        modalTitle.textContent = 'Buscar Produto no Sistema';
+        renderizarBusca();
+      } else if (modulo === 'relatorios') {
+        modalIcon.textContent = '📊';
+        modalTitle.textContent = 'Relatórios e Estatísticas';
+        renderizarRelatorios();
+      } else if (modulo === 'estoque') {
+        modalIcon.textContent = '📦';
+        modalTitle.textContent = 'Controle de Estoque (Entradas e Saídas)';
+        renderizarEstoque();
+      } else if (modulo === 'vendas') {
+        modalIcon.textContent = '💰';
+        modalTitle.textContent = 'Registrar Venda de Produto';
+        renderizarVendas();
+      } else if (modulo === 'configuracoes') {
+        modalIcon.textContent = '⚙️';
+        modalTitle.textContent = 'Configurações do Sistema';
+        renderizarConfiguracoes();
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      requestAnimationFrame(() => {
+        modalDialog.classList.remove('scale-95', 'opacity-0');
+        modalDialog.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function fecharModal() {
+      modalDialog.classList.remove('scale-100', 'opacity-100');
+      modalDialog.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 180);
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', fecharModal);
+    document.getElementById('close-modal-footer-btn').addEventListener('click', fecharModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) fecharModal();
+    });
+
+    // ==========================================
+    // 5. VIEWS INTERATIVAS DE CADA BOTÃO
+    // ==========================================
+
+    // Módulo 1: Cadastro
+    function renderizarCadastro() {
+      const codigoInicial = gerarCodigoBarrasEAN13();
+      modalBody.innerHTML = `
+        <form id="form-cadastro-rapido" class="space-y-4">
+          <p class="text-sm text-slate-600">
+            Simule o envio do formulário para <code class="text-blue-700 font-semibold">cadastro.php</code>. Os itens adicionados ficam disponíveis nos módulos de Lista, Busca e Estoque.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Nome do Produto *</label>
+              <input type="text" id="cad-nome" required placeholder="Ex: SSD NVMe 1TB Kingston"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="cad-barras" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Código de Barras (EAN-13 / SKU) *</label>
+              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                <input type="text" id="cad-barras" required value="${codigoInicial}" maxlength="20" placeholder="789..."
+                  class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm font-mono" />
+                <button type="button" id="btn-gerar-barras"
+                  class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs border border-slate-300 transition-colors cursor-pointer whitespace-nowrap">
+                  🔄 Gerar EAN-13
+                </button>
+                <div id="preview-barras-cad" class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
+                  ${renderizarSvgBarras(codigoInicial, 26)}
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Categoria *</label>
+              <select id="cad-categoria"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm bg-white">
+                <option value="Informática">Informática</option>
+                <option value="Periféricos">Periféricos</option>
+                <option value="Monitores">Monitores</option>
+                <option value="Mobiliário">Mobiliário</option>
+                <option value="Acessórios">Acessórios</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Preço Unitário (R$) *</label>
+              <input type="number" id="cad-preco" step="0.01" min="0.01" required placeholder="299.90"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Quantidade Inicial *</label>
+              <input type="number" id="cad-estoque" min="0" required value="10"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Estoque Mínimo</label>
+              <input type="number" id="cad-minimo" min="1" required value="5"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none text-sm" />
+            </div>
+          </div>
+          <div class="pt-2 flex items-center justify-end gap-3">
+            <button type="submit"
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-md transition-colors cursor-pointer">
+              💾 Salvar Produto no Sistema
+            </button>
+          </div>
+        </form>
+      `;
+
+      const inputBarras = document.getElementById('cad-barras');
+      const previewBarras = document.getElementById('preview-barras-cad');
+
+      inputBarras.addEventListener('input', () => {
+        previewBarras.innerHTML = renderizarSvgBarras(inputBarras.value || '0000', 26);
+      });
+
+      document.getElementById('btn-gerar-barras').addEventListener('click', () => {
+        const novoCodigo = gerarCodigoBarrasEAN13();
+        inputBarras.value = novoCodigo;
+        previewBarras.innerHTML = renderizarSvgBarras(novoCodigo, 26);
+      });
+
+      document.getElementById('form-cadastro-rapido').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const codigoBarras = inputBarras.value.trim();
+        if (produtos.some((p) => p.codigoBarras === codigoBarras)) {
+          mostrarToast('Já existe um produto cadastrado com este código de barras!', '⚠️');
+          return;
+        }
+        const novo = {
+          id: produtos.length ? Math.max(...produtos.map(p => p.id)) + 1 : 101,
+          codigoBarras,
+          nome: document.getElementById('cad-nome').value.trim(),
+          categoria: document.getElementById('cad-categoria').value,
+          preco: parseFloat(document.getElementById('cad-preco').value),
+          estoque: parseInt(document.getElementById('cad-estoque').value, 10),
+          minimo: parseInt(document.getElementById('cad-minimo').value, 10),
+        };
+        produtos.unshift(novo);
+        salvarProdutos();
+        mostrarToast(`Produto "${novo.nome}" cadastrado com sucesso!`, '➕');
+        abrirModulo('listar', 'index.php#produtos');
+      });
+    }
+
+    // ==========================================
+    // EXCLUSÃO SEGURA (INDIVIDUAL E EM LOTE)
+    // ==========================================
+    const confirmModal = document.getElementById('confirm-delete-modal');
+    const confirmDialog = document.getElementById('confirm-delete-dialog');
+    const confirmMessage = document.getElementById('confirm-delete-message');
+    const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+    const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+
+    let acaoExclusaoPendente = null;
+
+    function abrirConfirmacaoExclusao(mensagem, onConfirmar) {
+      confirmMessage.innerHTML = mensagem;
+      acaoExclusaoPendente = onConfirmar;
+
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        confirmDialog.classList.remove('scale-95', 'opacity-0');
+        confirmDialog.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function fecharConfirmacaoExclusao() {
+      confirmDialog.classList.remove('scale-100', 'opacity-100');
+      confirmDialog.classList.add('scale-95', 'opacity-0');
+      acaoExclusaoPendente = null;
+      setTimeout(() => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      }, 180);
+    }
+
+    cancelDeleteBtn.addEventListener('click', fecharConfirmacaoExclusao);
+    confirmModal.addEventListener('click', (e) => {
+      if (e.target === confirmModal) fecharConfirmacaoExclusao();
+    });
+
+    confirmDeleteBtn.addEventListener('click', () => {
+      if (typeof acaoExclusaoPendente === 'function') {
+        acaoExclusaoPendente();
+      }
+      fecharConfirmacaoExclusao();
+    });
+
+    function atualizarInterfaceAposExclusao() {
+      if (moduloAtual === 'listar') {
+        renderizarLista();
+      } else if (moduloAtual === 'buscar') {
+        renderizarBusca();
+      } else if (moduloAtual === 'relatorios') {
+        renderizarRelatorios();
+      } else if (moduloAtual === 'estoque') {
+        renderizarEstoque();
+      }
+    }
+
+    window.solicitarExclusaoProduto = function(id) {
+      const produto = produtos.find((p) => p.id === id);
+      if (!produto) return;
+
+      abrirConfirmacaoExclusao(
+        `Tem certeza que deseja excluir o produto <strong class="text-slate-900">${produto.nome}</strong> (Cód. #${produto.id})? Esta ação removerá o item permanentemente.`,
+        () => {
+          produtos = produtos.filter((p) => p.id !== id);
+          idsSelecionados.delete(id);
+          salvarProdutos();
+          atualizarInterfaceAposExclusao();
+          mostrarToast('Produto excluído com sucesso!', '🗑️');
+        }
+      );
+    };
+
+    window.solicitarExclusaoEmLote = function() {
+      const qtd = idsSelecionados.size;
+      if (qtd === 0) return;
+
+      abrirConfirmacaoExclusao(
+        `Tem certeza que deseja excluir os <strong class="text-red-600">${qtd} produto(s) selecionado(s)</strong>? Esta ação não poderá ser desfeita.`,
+        () => {
+          produtos = produtos.filter((p) => !idsSelecionados.has(p.id));
+          idsSelecionados.clear();
+          salvarProdutos();
+          atualizarInterfaceAposExclusao();
+          mostrarToast(
+            qtd === 1 ? 'Produto excluído com sucesso!' : `${qtd} produtos excluídos com sucesso!`,
+            '🗑️'
+          );
+        }
+      );
+    };
+
+    window.alternarSelecaoProduto = function(id, marcado) {
+      if (marcado) {
+        idsSelecionados.add(id);
+      } else {
+        idsSelecionados.delete(id);
+      }
+      renderizarLista();
+    };
+
+    window.alternarSelecionarTodos = function(marcado) {
+      if (marcado) {
+        produtos.forEach((p) => idsSelecionados.add(p.id));
+      } else {
+        idsSelecionados.clear();
+      }
+      renderizarLista();
+    };
+
+    // Módulo 2: Listar Produtos (com Exclusão Individual e em Lote)
+    function renderizarLista() {
+      // Limpa IDs selecionados que eventualmente não existem mais
+      const idsExistentes = new Set(produtos.map((p) => p.id));
+      idsSelecionados.forEach((id) => {
+        if (!idsExistentes.has(id)) idsSelecionados.delete(id);
+      });
+
+      const todosSelecionados = produtos.length > 0 && idsSelecionados.size === produtos.length;
+      const qtdSelecionada = idsSelecionados.size;
+
+      const linhas = produtos.length
+        ? produtos.map((p) => {
+            const baixo = p.estoque <= p.minimo;
+            const selecionado = idsSelecionados.has(p.id);
+            return `
+              <tr class="border-b border-slate-100 ${selecionado ? 'bg-red-50/60' : 'hover:bg-slate-50'} transition-colors">
+                <td class="py-3 px-3 text-center">
+                  <input
+                    type="checkbox"
+                    ${selecionado ? 'checked' : ''}
+                    onchange="alternarSelecaoProduto(${p.id}, this.checked)"
+                    aria-label="Selecionar ${p.nome}"
+                    class="w-4 h-4 accent-red-600 rounded cursor-pointer"
+                  />
+                </td>
+                <td class="py-3 px-2 font-mono text-xs text-slate-500">#${p.id}</td>
+                <td class="py-3 px-3">
+                  <div class="font-semibold text-slate-800">${p.nome}</div>
+                  <div class="mt-1 flex items-center gap-2">
+                    ${renderizarSvgBarras(p.codigoBarras, 18)}
+                    <button type="button" onclick="copiarCodigoBarras('${p.codigoBarras}')"
+                      title="Copiar código de barras"
+                      class="font-mono text-[11px] text-slate-500 hover:text-blue-700 bg-slate-100 hover:bg-blue-50 px-1.5 py-0.5 rounded transition-colors cursor-pointer">
+                      ${p.codigoBarras}
+                    </button>
+                  </div>
+                </td>
+                <td class="py-3 px-3 text-xs text-slate-600">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100">${p.categoria}</span>
+                </td>
+                <td class="py-3 px-3 font-medium text-slate-700 whitespace-nowrap">${formatarMoeda(p.preco)}</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${baixo ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+                    ${p.estoque} un.
+                  </span>
+                </td>
+                <td class="py-3 px-3 text-right whitespace-nowrap">
+                  <button
+                    type="button"
+                    onclick="solicitarExclusaoProduto(${p.id})"
+                    title="Excluir ${p.nome}"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    <span>🗑️</span>
+                    <span>Excluir</span>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('')
+        : `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-sm text-slate-500">
+              Nenhum produto cadastrado no momento. Clique em <strong>+ Novo Produto</strong> para adicionar.
+            </td>
+          </tr>
+        `;
+
+      modalBody.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-sm text-slate-600">Total de itens registrados: <strong>${produtos.length}</strong></span>
+          <div class="flex flex-wrap items-center gap-2">
+            ${
+              qtdSelecionada > 0
+                ? `<button type="button" onclick="solicitarExclusaoEmLote()"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white shadow-sm transition-colors cursor-pointer">
+                    <span>🗑️</span>
+                    <span>Excluir Selecionados (${qtdSelecionada})</span>
+                  </button>`
+                : ''
+            }
+            <button type="button" onclick="abrirModulo('cadastro', 'cadastro.php')"
+              class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors cursor-pointer">
+              + Novo Produto
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-600 text-xs uppercase">
+              <tr>
+                <th class="py-2.5 px-3 text-center w-10">
+                  <input
+                    type="checkbox"
+                    ${todosSelecionados ? 'checked' : ''}
+                    ${produtos.length === 0 ? 'disabled' : ''}
+                    onchange="alternarSelecionarTodos(this.checked)"
+                    aria-label="Selecionar todos os produtos"
+                    class="w-4 h-4 accent-red-600 rounded cursor-pointer"
+                  />
+                </th>
+                <th class="py-2.5 px-2">Cód.</th>
+                <th class="py-2.5 px-3">Produto</th>
+                <th class="py-2.5 px-3">Categoria</th>
+                <th class="py-2.5 px-3">Preço</th>
+                <th class="py-2.5 px-3">Estoque</th>
+                <th class="py-2.5 px-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody>${linhas}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Módulo 3: Buscar Produto (com botão Excluir nos resultados)
+    function renderizarBusca() {
+      modalBody.innerHTML = `
+        <div class="space-y-4">
+          <div>
+            <label for="input-busca" class="block text-xs font-semibold uppercase text-slate-600 mb-1.5">
+              Pesquisar por nome, código de barras, ID ou categoria
+            </label>
+            <input
+              type="text"
+              id="input-busca"
+              value="${termoBuscaAtual.replace(/"/g, '&quot;')}"
+              placeholder="Digite ou bipe o código de barras (ex: 7891000101018, Dell, Mouse)..."
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-sky-600 focus:ring-2 focus:ring-sky-200 outline-none text-sm"
+            />
+          </div>
+          <div id="resultado-busca" class="space-y-2.5"></div>
+        </div>
+      `;
+
+      const inputBusca = document.getElementById('input-busca');
+      const resultadoEl = document.getElementById('resultado-busca');
+
+      function filtrar(termo) {
+        termoBuscaAtual = termo;
+        const q = termo.toLowerCase().trim();
+        const filtrados = produtos.filter(p =>
+          p.nome.toLowerCase().includes(q) ||
+          p.categoria.toLowerCase().includes(q) ||
+          String(p.id).includes(q) ||
+          (p.codigoBarras && p.codigoBarras.toLowerCase().includes(q))
+        );
+
+        if (!filtrados.length) {
+          resultadoEl.innerHTML = `
+            <div class="p-6 text-center rounded-xl bg-slate-50 border border-dashed border-slate-300 text-sm text-slate-500">
+              ${
+                produtos.length === 0
+                  ? 'Nenhum produto cadastrado no sistema.'
+                  : `Nenhum produto encontrado para "<strong>${termo}</strong>".`
+              }
+            </div>
+          `;
+          return;
+        }
+
+        resultadoEl.innerHTML = filtrados.map(p => `
+          <div class="p-3.5 rounded-xl border border-slate-200 hover:border-sky-300 bg-white flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-mono text-slate-400">#${p.id} • ${p.categoria}</div>
+              <div class="font-semibold text-slate-800 text-sm">${p.nome}</div>
+              <div class="mt-1 flex items-center gap-2">
+                ${renderizarSvgBarras(p.codigoBarras, 18)}
+                <span class="font-mono text-xs text-slate-500">${p.codigoBarras}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right">
+                <div class="font-bold text-slate-900 text-sm">${formatarMoeda(p.preco)}</div>
+                <div class="text-xs text-slate-500">${p.estoque} em estoque</div>
+              </div>
+              <button
+                type="button"
+                onclick="solicitarExclusaoProduto(${p.id})"
+                title="Excluir ${p.nome}"
+                class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <span>🗑️</span>
+                <span>Excluir</span>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      inputBusca.addEventListener('input', (e) => filtrar(e.target.value));
+      filtrar(termoBuscaAtual);
+      setTimeout(() => inputBusca.focus(), 50);
+    }
+
+    // Módulo 4: Relatórios
+    function renderizarRelatorios() {
+      const totalItens = produtos.reduce((acc, p) => acc + p.estoque, 0);
+      const valorTotal = produtos.reduce((acc, p) => acc + (p.preco * p.estoque), 0);
+      const totalFaturado = vendas.reduce((acc, v) => acc + v.total, 0);
+      const estoqueCritico = produtos.filter(p => p.estoque <= p.minimo);
+
+      modalBody.innerHTML = `
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <div class="p-4 rounded-xl bg-blue-50 border border-blue-100">
+              <div class="text-xs font-semibold text-blue-700 uppercase">Produtos</div>
+              <div class="text-2xl font-extrabold text-slate-900 mt-1">${produtos.length}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${totalItens} un. físicas</div>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100">
+              <div class="text-xs font-semibold text-emerald-700 uppercase">Valor Estoque</div>
+              <div class="text-lg font-extrabold text-slate-900 mt-1">${formatarMoeda(valorTotal)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">Patrimônio atual</div>
+            </div>
+            <div class="p-4 rounded-xl bg-teal-50 border border-teal-100">
+              <div class="text-xs font-semibold text-teal-700 uppercase">Vendas Realizadas</div>
+              <div class="text-lg font-extrabold text-teal-800 mt-1">${formatarMoeda(totalFaturado)}</div>
+              <div class="text-xs text-slate-500 mt-0.5">${vendas.length} venda(s)</div>
+            </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+              <div class="text-xs font-semibold text-amber-700 uppercase">Reposição</div>
+              <div class="text-2xl font-extrabold text-amber-700 mt-1">${estoqueCritico.length}</div>
+              <div class="text-xs text-slate-500 mt-0.5">Estoque mínimo</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="text-xs font-bold uppercase text-slate-600 mb-2.5">Itens com Alerta de Estoque Baixo</h4>
+            ${
+              estoqueCritico.length
+                ? `<ul class="space-y-2 text-sm">
+                    ${estoqueCritico.map(item => `
+                      <li class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-amber-200">
+                        <span class="font-medium text-slate-800">${item.nome}</span>
+                        <span class="text-xs font-semibold text-red-600">Atual: ${item.estoque} (Mín: ${item.minimo})</span>
+                      </li>
+                    `).join('')}
+                  </ul>`
+                : `<p class="text-sm text-emerald-700 font-medium">Tudo certo! Nenhum produto abaixo do mínimo.</p>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // Módulo 5: Controle de Estoque
+    function renderizarEstoque() {
+      modalBody.innerHTML = `
+        <p class="text-sm text-slate-600 mb-4">
+          Registre rapidamente entradas ou saídas de mercadorias e acompanhe o saldo atualizado em tempo real.
+        </p>
+        <div class="space-y-2.5">
+          ${produtos.map(p => `
+            <div class="p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-white">
+              <div>
+                <div class="font-semibold text-slate-800 text-sm">${p.nome}</div>
+                <div class="text-xs text-slate-500">Mínimo recomendado: ${p.minimo} un.</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="ajustarEstoque(${p.id}, -1)"
+                  class="w-9 h-9 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-bold text-base transition-colors cursor-pointer"
+                  title="Registrar Saída (-1)">
+                  −
+                </button>
+                <span class="min-w-[3.5rem] text-center font-bold text-sm px-2 py-1 rounded-lg bg-slate-100 text-slate-800">
+                  ${p.estoque} un.
+                </span>
+                <button type="button" onclick="ajustarEstoque(${p.id}, 1)"
+                  class="w-9 h-9 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-base transition-colors cursor-pointer"
+                  title="Registrar Entrada (+1)">
+                  +
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.ajustarEstoque = function(id, delta) {
+      const item = produtos.find(p => p.id === id);
+      if (!item) return;
+      if (item.estoque + delta < 0) {
+        mostrarToast('Estoque não pode ficar negativo!', '⚠️');
+        return;
+      }
+      item.estoque += delta;
+      salvarProdutos();
+      renderizarEstoque();
+      mostrarToast(
+        `${delta > 0 ? 'Entrada' : 'Saída'} registrada em "${item.nome}" (${item.estoque} un.)`,
+        delta > 0 ? '📥' : '📤'
+      );
+    };
+
+    // Módulo 6: Registrar Venda de Produto
+    function renderizarVendas() {
+      const disponiveis = produtos.filter(p => p.estoque > 0);
+      const totalVendidoGeral = vendas.reduce((acc, v) => acc + v.total, 0);
+
+      const opcoesProdutos = disponiveis.length
+        ? disponiveis.map(p => `
+            <option value="${p.id}">
+              [${p.codigoBarras}] ${p.nome} (${formatarMoeda(p.preco)} • ${p.estoque} disp.)
+            </option>
+          `).join('')
+        : '<option value="">Nenhum produto com estoque disponível</option>';
+
+      const historicoHtml = vendas.length
+        ? vendas.map(v => `
+            <div class="p-3 rounded-xl border border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 text-sm">
+              <div>
+                <div class="font-semibold text-slate-800">${v.produtoNome} <span class="text-xs font-normal text-slate-500">(x${v.quantidade})</span></div>
+                <div class="text-xs text-slate-400">
+                  Cliente: ${v.cliente || 'Consumidor Final'} • ${v.pagamento} • ${v.dataHora}
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-bold text-teal-700">${formatarMoeda(v.total)}</div>
+                <div class="text-[11px] text-slate-400">${formatarMoeda(v.precoUnitario)} / un.</div>
+              </div>
+            </div>
+          `).join('')
+        : `
+          <div class="p-5 text-center rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">
+            Nenhuma venda registrada ainda. Preencha o formulário acima para registrar a primeira venda.
+          </div>
+        `;
+
+      modalBody.innerHTML = `
+        <div class="space-y-5">
+          <form id="form-registrar-venda" class="p-4 rounded-2xl bg-teal-50/60 border border-teal-200/80 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div class="sm:col-span-2">
+                <label for="venda-leitor-barras" class="block text-xs font-semibold uppercase text-teal-800 mb-1">Leitor / Código de Barras Rápido</label>
+                <input type="text" id="venda-leitor-barras" placeholder="Digite ou bipe o código de barras (ex: 7891000101018)..."
+                  ${disponiveis.length === 0 ? 'disabled' : ''}
+                  class="w-full px-3.5 py-2 rounded-xl border border-teal-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm font-mono bg-white" />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="venda-produto" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Selecione o Produto *</label>
+                <select id="venda-produto" required ${disponiveis.length === 0 ? 'disabled' : ''}
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm bg-white">
+                  ${opcoesProdutos}
+                </select>
+              </div>
+
+              <div>
+                <label for="venda-qtd" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Quantidade *</label>
+                <input type="number" id="venda-qtd" min="1" value="1" required ${disponiveis.length === 0 ? 'disabled' : ''}
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm bg-white" />
+              </div>
+
+              <div>
+                <label for="venda-pagamento" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Forma de Pagamento</label>
+                <select id="venda-pagamento" ${disponiveis.length === 0 ? 'disabled' : ''}
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm bg-white">
+                  <option value="PIX">PIX</option>
+                  <option value="Cartão de Crédito">Cartão de Crédito</option>
+                  <option value="Cartão de Débito">Cartão de Débito</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="venda-cliente" class="block text-xs font-semibold uppercase text-slate-600 mb-1">Cliente (Opcional)</label>
+                <input type="text" id="venda-cliente" placeholder="Ex: João Silva ou Consumidor Final" ${disponiveis.length === 0 ? 'disabled' : ''}
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-200 outline-none text-sm bg-white" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-teal-200/70 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <span class="text-xs text-slate-500 block">Total da Venda</span>
+                <span id="venda-subtotal" class="text-xl font-extrabold text-teal-800">R$ 0,00</span>
+              </div>
+              <button type="submit" ${disponiveis.length === 0 ? 'disabled' : ''}
+                class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-400 text-white font-semibold text-sm shadow-md transition-colors cursor-pointer">
+                💰 Confirmar Venda e Baixar Estoque
+              </button>
+            </div>
+          </form>
+
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h4 class="text-xs font-bold uppercase text-slate-600">Histórico de Vendas (${vendas.length})</h4>
+              <span class="text-xs font-bold text-teal-700">Acumulado: ${formatarMoeda(totalVendidoGeral)}</span>
+            </div>
+            <div class="space-y-2 max-h-52 overflow-y-auto pr-1">
+              ${historicoHtml}
+            </div>
+          </div>
+        </div>
+      `;
+
+      const selectProduto = document.getElementById('venda-produto');
+      const inputLeitor = document.getElementById('venda-leitor-barras');
+      const inputQtd = document.getElementById('venda-qtd');
+      const subtotalEl = document.getElementById('venda-subtotal');
+
+      function atualizarSubtotal() {
+        const prodId = parseInt(selectProduto.value, 10);
+        const prod = produtos.find(p => p.id === prodId);
+        const qtd = parseInt(inputQtd.value, 10) || 0;
+        if (!prod) {
+          subtotalEl.textContent = formatarMoeda(0);
+          return;
+        }
+        inputQtd.max = prod.estoque;
+        subtotalEl.textContent = formatarMoeda(prod.preco * Math.max(0, qtd));
+      }
+
+      if (disponiveis.length > 0) {
+        selectProduto.addEventListener('change', atualizarSubtotal);
+        inputQtd.addEventListener('input', atualizarSubtotal);
+        inputLeitor.addEventListener('input', (e) => {
+          const code = e.target.value.trim();
+          if (!code) return;
+          const encontrado = disponiveis.find((p) => p.codigoBarras === code);
+          if (encontrado) {
+            selectProduto.value = String(encontrado.id);
+            atualizarSubtotal();
+            mostrarToast(`Produto localizado: ${encontrado.nome}`, '🏷️');
+          }
+        });
+        atualizarSubtotal();
+      }
+
+      document.getElementById('form-registrar-venda').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const prodId = parseInt(selectProduto.value, 10);
+        const prod = produtos.find(p => p.id === prodId);
+        const qtd = parseInt(inputQtd.value, 10);
+
+        if (!prod) {
+          mostrarToast('Selecione um produto válido.', '⚠️');
+          return;
+        }
+        if (isNaN(qtd) || qtd <= 0) {
+          mostrarToast('Informe uma quantidade válida.', '⚠️');
+          return;
+        }
+        if (qtd > prod.estoque) {
+          mostrarToast(`Estoque insuficiente! Disponível: ${prod.estoque} un.`, '⚠️');
+          return;
+        }
+
+        // Baixa no estoque
+        prod.estoque -= qtd;
+        salvarProdutos();
+
+        // Registra venda no histórico
+        const agora = new Date();
+        const novaVenda = {
+          id: Date.now(),
+          produtoId: prod.id,
+          produtoNome: prod.nome,
+          quantidade: qtd,
+          precoUnitario: prod.preco,
+          total: prod.preco * qtd,
+          pagamento: document.getElementById('venda-pagamento').value,
+          cliente: document.getElementById('venda-cliente').value.trim() || 'Consumidor Final',
+          dataHora: agora.toLocaleString('pt-BR', {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          }),
+        };
+
+        vendas.unshift(novaVenda);
+        salvarVendas();
+
+        mostrarToast(`Venda de ${formatarMoeda(novaVenda.total)} registrada com sucesso!`, '💰');
+        renderizarVendas();
+      });
+    }
+
+    // Módulo 7: Configurações
+    function renderizarConfiguracoes() {
+      modalBody.innerHTML = `
+        <form id="form-config" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Nome da Empresa / Estabelecimento</label>
+            <input type="text" id="cfg-empresa" value="${configSistema.empresa}"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-600 outline-none text-sm" />
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div>
+              <div class="text-sm font-semibold text-slate-800">Alertas de Estoque Mínimo</div>
+              <div class="text-xs text-slate-500">Destacar produtos com saldo baixo nos relatórios</div>
+            </div>
+            <input type="checkbox" id="cfg-alerta" ${configSistema.alertaEstoqueMinimo ? 'checked' : ''}
+              class="w-5 h-5 accent-blue-600 rounded cursor-pointer" />
+          </div>
+          <div class="pt-2 flex justify-end">
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors cursor-pointer">
+              Salvar Preferências
+            </button>
+          </div>
+        </form>
+      `;
+
+      document.getElementById('form-config').addEventListener('submit', (e) => {
+        e.preventDefault();
+        configSistema.empresa = document.getElementById('cfg-empresa').value.trim() || configSistema.empresa;
+        configSistema.alertaEstoqueMinimo = document.getElementById('cfg-alerta').checked;
+        salvarConfig();
+        mostrarToast('Configurações atualizadas com sucesso!', '⚙️');
+        fecharModal();
+      });
+    }
+
+    // ==========================================
+    // 6. EVENTOS DE CLIQUE NOS CARDS E TECLADO
+    // ==========================================
+    const cards = document.querySelectorAll('.nav-card');
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const modulo = card.getAttribute('data-module');
+        const rota = card.getAttribute('data-route');
+        abrirModulo(modulo, rota);
+      });
+    });
+
+    // Atalhos de teclado (1 a 6 abrem os cards; ESC fecha modais)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!confirmModal.classList.contains('hidden')) {
+          fecharConfirmacaoExclusao();
+          return;
+        }
+        if (!modal.classList.contains('hidden')) {
+          fecharModal();
+          return;
+        }
+      }
+
+      // Ignora atalhos numéricos se o usuário estiver digitando dentro de um campo de texto
+      const tagAtiva = document.activeElement.tagName.toLowerCase();
+      if (tagAtiva === 'input' || tagAtiva === 'textarea' || tagAtiva === 'select') return;
+
+      if (['1', '2', '3', '4', '5', '6', '7'].includes(e.key)) {
+        const alvo = document.querySelector(`.nav-card[data-key="${e.key}"]`);
+        if (alvo) {
+          alvo.click();
+        }
+      }
+    });
+  </script>
 </body>
 </html>
