@@ -1,14 +1,64 @@
-📦 Sistema de Cadastro de ProdutosAplicação web responsiva e empacotável para Windows 10/11 (PWA / MSIX) voltada ao controle de estoque, registro de vendas e gerenciamento de códigos de barras EAN-13. Tudo roda de forma leve com persistência local no navegador (localStorage), sem depender de servidor externo para testes.✨ FuncionalidadesCadastrar Produto (cadastro.php): Formulário com validação, geração automática de código de barras EAN-13 (com prévia em SVG), definição de categoria, preço unitário, estoque inicial e estoque mínimo.Listar Produtos (index.php#produtos): Tabela completa com cópia rápida do código de barras, alerta visual de estoque baixo, seleção múltipla por checkbox e exclusão segura (individual e em lote) com modal de confirmação.Buscar Produto (index.php#consulta): Pesquisa em tempo real por nome, ID, categoria ou leitor de código de barras.Relatórios (relatorios.php): Painel com total de itens físicos, valor patrimonial do estoque, faturamento acumulado em vendas e lista de produtos abaixo do estoque mínimo.Controle de Estoque (estoque.php): Registro rápido de entradas (+1) e saídas (−1) com bloqueio contra saldo negativo.Registrar Venda (vendas.php): Seleção por lista ou leitor de código de barras, cálculo automático de subtotal, escolha da forma de pagamento (PIX, Crédito, Débito, Dinheiro), baixa automática no estoque e histórico de caixa.Configurações (configuracoes.php): Edição do nome da empresa exibido no cabeçalho e ativação/desativação dos alertas de estoque mínimo.⌨️ Atalhos de TecladoTeclaAção1Abrir Cadastrar Produto2Abrir Listar Produtos3Abrir Buscar Produto4Abrir Relatórios5Abrir Controle de Estoque6Abrir Registrar Venda7Abrir ConfiguraçõesESCFechar o modal abertoOs atalhos numéricos são ignorados automaticamente quando o foco está em campos de texto (input, textarea ou select).💾 Persistência de DadosOs dados são armazenados localmente via localStorage nas seguintes chaves:scp_produtos_v1 — Lista de produtos cadastrados e saldos de estoque.scp_vendas_v1 — Histórico de vendas realizadas.scp_config_v1 — Preferências do sistema (nome da empresa e alertas).🗂️ Estrutura do Projeto (Windows PWA / MSIX)CadastroProdutos-Windows/
-├── index.html          # Interface principal e lógica do sistema
-├── manifest.json       # Metadados do PWA
-├── sw.js               # Service Worker para cache offline
-├── AppxManifest.xml    # Manifesto do pacote Windows MSIX
-├── empacotar.ps1       # Script PowerShell para assinar e instalar (.msix)
-└── Assets/
-    ├── icon-192.png
-    ├── icon-512.png
-    ├── Square44x44Logo.png
-    ├── Square150x150Logo.png
-    └── StoreLogo.png
-🚀 Como Usar1. Executar no navegadorBasta abrir o arquivo index.html em qualquer navegador moderno (Edge, Chrome, Firefox).2. Empacotar como App Windows (.msix)Certifique-se de ter o Windows SDK instalado (para os utilitários MakeAppx.exe e SignTool.exe).Ajuste o Publisher em AppxManifest.xml para coincidir com o nome do certificado.Execute o PowerShell como Administrador e rode:.\empacotar.ps1
-O script criará um certificado local SHA-256 (.pfx / .cer), gerará o CadastroProdutos.msix, assinará o pacote e fará a instalação local para teste.Alternativa rápida: Hospede os arquivos em HTTPS (ex.: GitHub Pages) e gere o pacote .msix pronto diretamente pelo PWABuilder.🔒 Boas Práticas de Segurança IncluídasSanitização de entradas do usuário (escaparHtml) antes de renderizar no DOM, prevenindo quebras de layout e injeção de HTML/XSS.Cópia de código de barras com API moderna (navigator.clipboard) e fallback compatível.Confirmação explícita em modal antes de excluir produtos individualmente ou em lote.📄 LicençaProjeto de uso livre para estudo, adaptação e implantação interna.
+# 📦 Sistema de Cadastro de Produtos
+
+* Aplicação web em **HTML5, CSS3 (Tailwind CSS via CDN) e JavaScript (ES6+)** voltada ao controle de inventário, estoque, vendas e códigos de barras **EAN-13**.
+* Projetada com persistência local via `localStorage`, suporte a PWA (`manifest.json` + `sw.js`) e empacotamento para **Windows 10/11 (`.msix`)**.
+* Desenvolvido sob a identidade **Teobaldo Tech** (`teobaldotech`).
+
+---
+
+## Módulos do Sistema
+
+* **Cadastrar Produto (`cadastro.php` — Tecla `1`)**
+  * Cadastro de novos itens com nome, categoria, preço unitário, quantidade inicial e estoque mínimo.
+  * Geração automática de código de barras **EAN-13** com dígito verificador e prévia em **SVG**.
+* **Listar Produtos (`index.php#produtos` — Tecla `2`)**
+  * Exibição completa dos produtos com indicadores visuais de estoque baixo.
+  * Cópia rápida do código de barras para a área de transferência.
+  * Exclusão individual ou em lote com modal de confirmação.
+* **Buscar Produto (`index.php#consulta` — Tecla `3`)**
+  * Filtro em tempo real por nome, código de barras, ID ou categoria.
+  * Acesso direto à exclusão de itens nos resultados encontrados.
+* **Relatórios (`relatorios.php` — Tecla `4`)**
+  * Indicadores de quantidade de produtos, unidades físicas, valor total do estoque, faturamento de vendas e itens em alerta de reposição.
+* **Controle de Estoque (`estoque.php` — Tecla `5`)**
+  * Ajuste rápido de entradas (`+1`) e saídas (`-1`) com validação para impedir saldo negativo.
+* **Registrar Venda (`vendas.php` — Tecla `6`)**
+  * Seleção manual ou leitura rápida por código de barras.
+  * Cálculo automático do subtotal, baixa imediata no estoque e registro no histórico de vendas (forma de pagamento, cliente e data/hora).
+* **Configurações (`configuracoes.php` — Tecla `7`)**
+  * Personalização do nome da empresa/estabelecimento exibido no cabeçalho.
+  * Ativação ou desativação dos alertas de estoque mínimo.
+
+---
+
+## Atalhos e Recursos Técnicos
+
+* **Atalho `1` a `7`:** Abre o módulo correspondente (quando o foco não estiver em um campo de texto).
+* **Atalho `ESC`:** Fecha o modal de confirmação de exclusão ou o modal do módulo ativo.
+* **Chaves do `localStorage`:**
+  * `scp_produtos_v1`: lista de produtos cadastrados.
+  * `scp_vendas_v1`: histórico de vendas realizadas.
+  * `scp_config_v1`: preferências do sistema.
+* **Segurança e interface:** Escape de caracteres HTML (`escaparHtml()`), cópia via `navigator.clipboard` com fallback e feedback visual por toast.
+
+---
+
+## Estrutura de Arquivos (Web, PWA e Windows MSIX)
+
+* `index.html`: interface principal e lógica dos 7 módulos.
+* `manifest.json`: metadados da aplicação web progressiva (PWA).
+* `sw.js`: cache offline básico para recursos essenciais.
+* `AppxManifest.xml`: manifesto do pacote Windows MSIX (`CN=TeobaldoTech`).
+* `empacotar.ps1`: script PowerShell para gerar certificado `.pfx`/`.cer`, empacotar com `MakeAppx.exe`, assinar com `SignTool.exe` via **SHA-256** e instalar localmente.
+* `Assets/`: ícones da aplicação (`icon-192.png`, `icon-512.png`, `Square44x44Logo.png`, `Square150x150Logo.png`, `StoreLogo.png`).
+
+---
+
+## Como Executar e Empacotar no Windows
+
+* **Execução local rápida:** Abra o arquivo `index.html` diretamente no navegador ou sirva a pasta com um servidor local.
+* **Empacotamento MSIX via PowerShell:**
+  1. Instale o **Windows SDK** para disponibilizar `MakeAppx.exe` e `SignTool.exe`.
+  2. Ajuste os caminhos e a senha no script `empacotar.ps1`.
+  3. Execute o PowerShell como **Administrador** e rode `.\empacotar.ps1`.
+* **Publicação na Microsoft Store:** Remova a assinatura autoassinada local antes do envio e utilize os dados de identidade configurados no Partner Center.
